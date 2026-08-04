@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Запрет кэширования HTML-страниц
+<FilesMatch "\.(php|html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+</FilesMatch>
+
+# --- Редирект с HTTP на HTTPS ---
+RewriteCond %{HTTPS} off
+RewriteRule ^.*$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Заголовок безопасности ---
+Header always set Content-Security-Policy "upgrade-insecure-requests;"
+
+# --- Карта сайта (должна быть выше общих правил) ---
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# --- Наши ЧПУ-правила ---
+# Если запрос не к существующему файлу или папке
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Правило: /категория/город → category.php?slug=...&city=...
+RewriteRule ^([a-zA-Z0-9_-]+)/([a-zA-Zа-яА-ЯёЁ0-9_-]+)/?$ category.php?slug=$1&city=$2 [L,QSA]
+
+# Правило: /категория → category.php?slug=...
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ category.php?slug=$1 [L,QSA]

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin.php
+Disallow: /send-reset-link.php
+Disallow: /promote.php
+Disallow: /favorite.php
+Disallow: /review.php
+Disallow: /restore-ad.php
+Disallow: /delete-permanently.php
+Disallow: /delete-ad.php
+Sitemap: https://lanot.ru/sitemap.xml
+Host: lanot.ru
